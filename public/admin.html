@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Scented Dreams</title>
+    <link rel="stylesheet" href="admin.css">
+    <style>
+        /* Additional styles for improved UI */
+        .link-dropdown {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .step-input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .content-form-section {
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Admin Panel</h1>
+        <nav>
+            <a href="#" class="active" data-section="products">Manage Products</a>
+            <a href="#" data-section="content">Manage Content</a>
+            <a href="#" data-section="header">Manage Header & Navigation</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="admin-section active" id="products-section">
+            <section class="add-product-form">
+                <h2>Add New Perfume</h2>
+                <form id="product-form">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" required>
+
+                    <label for="price">Price:</label>
+                    <input type="number" id="price" step="0.01" required>
+
+                    <label for="description">Description:</label>
+                    <textarea id="description" required></textarea>
+
+                    <label for="image-upload">Image Upload:</label>
+                    <input type="file" id="image-upload" accept="image/*" multiple>
+                    <div id="image-preview" class="image-preview-container">
+                    </div>
+                    
+                    <button type="submit">Add Product</button>
+                </form>
+            </section>
+            <section class="product-list-section">
+            <h2>Existing Products</h2>
+            <div id="products-container" class="products-grid-admin">
+            </div>
+            </section>
+
+            <div id="edit-product-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-btn">&times;</span>
+                    <h2>Edit Product</h2>
+                    <form id="edit-form">
+                        <input type="hidden" id="edit-id">
+                        <label for="edit-name">Name:</label>
+                        <input type="text" id="edit-name" required>
+
+                        <label for="edit-price">Price:</label>
+                        <input type="number" id="edit-price" step="0.01" required>
+
+                        <label for="edit-description">Description:</label>
+                        <textarea id="edit-description" required></textarea>
+
+                        <label for="edit-image-upload">Add More Images:</label>
+                        <input type="file" id="edit-image-upload" accept="image/*" multiple>
+                        <div id="edit-image-preview" class="image-preview-container">
+                            </div>
+                        <button type="submit">Update Product</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="admin-section" id="content-section">
+            <h2>Manage Content</h2>
+            <div class="content-options">
+                <div class="content-card">
+                    <h3>Hero Banner</h3>
+                    <p>Edit the main hero banner on the homepage.</p>
+                    <button class="manage-btn" data-form="hero-banner-form">Manage</button>
+                </div>
+                <div class="content-card">
+                    <h3>Quiz Section</h3>
+                    <p>Edit the text and image for the fragrance quiz section.</p>
+                    <button class="manage-btn" data-form="quiz-section-form">Manage</button>
+                </div>
+                <div class="content-card">
+                    <h3>Consultation Section</h3>
+                    <p>Edit the text and image for the consultation section.</p>
+                    <button class="manage-btn" data-form="consultation-section-form">Manage</button>
+                </div>
+                <div class="content-card">
+                    <h3>Education Section</h3>
+                    <p>Edit the headings and content cards.</p>
+                    <button class="manage-btn" data-form="education-section-form">Manage</button>
+                </div>
+                <div class="content-card">
+                    <h3>Footer</h3>
+                    <p>Edit the footer content and links.</p>
+                    <button class="manage-btn" data-form="footer-section-form">Manage</button>
+                </div>
+            </div>
+
+            <section class="content-form-section hidden" id="hero-banner-form">
+                <h2>Edit Hero Banner</h2>
+                <form id="edit-hero-banner">
+                    <label for="hero-heading">Heading:</label>
+                    <input type="text" id="hero-heading" required>
+
+                    <label for="hero-subheading">Subheading:</label>
+                    <input type="text" id="hero-subheading" required>
+
+                    <label for="hero-cta-text">Button Text:</label>
+                    <input type="text" id="hero-cta-text" required>
+
+                    <label for="hero-cta-link">Button Link:</label>
+                    <select id="hero-cta-link" class="link-dropdown" required>
+                        <option value="#">Home</option>
+                        <option value="/shop">Shop</option>
+                        <option value="/collections">Collections</option>
+                        <option value="/about">About</option>
+                        <option value="/contact">Contact</option>
+                        <option value="/quiz">Quiz</option>
+                        <option value="/consultation">Consultation</option>
+                    </select>
+
+                    <label for="hero-image-upload">Background Image:</label>
+                    <input type="file" id="hero-image-upload" accept="image/*">
+                    <img id="hero-preview-image" src="" alt="Hero Banner Preview" class="content-image-preview">
+                    
+                    <button type="submit">Save Changes</button>
+                    <button type="button" class="cancel-content-btn">Cancel</button>
+                </form>
+            </section>
+
+            <section class="content-form-section hidden" id="quiz-section-form">
+                <h2>Edit Quiz Section</h2>
+                <form id="edit-quiz-section">
+                    <label for="quiz-heading">Heading:</label>
+                    <input type="text" id="quiz-heading" required>
+
+                    <label for="quiz-subheading">Subheading:</label>
+                    <textarea id="quiz-subheading" required></textarea>
+
+                    <label for="quiz-button-text">Button Text:</label>
+                    <input type="text" id="quiz-button-text" required>
+
+                    <label for="quiz-button-link">Button Link:</label>
+                    <select id="quiz-button-link" class="link-dropdown" required>
+                        <option value="#">Home</option>
+                        <option value="/shop">Shop</option>
+                        <option value="/collections">Collections</option>
+                        <option value="/about">About</option>
+                        <option value="/contact">Contact</option>
+                        <option value="/quiz">Quiz</option>
+                        <option value="/consultation">Consultation</option>
+                    </select>
+
+                    <label for="quiz-image-upload">Section Image:</label>
+                    <input type="file" id="quiz-image-upload" accept="image/*">
+                    <img id="quiz-preview-image" src="" alt="Quiz Section Preview" class="content-image-preview">
+
+                    <h3>Quiz Steps</h3>
+                    <label for="quiz-step-1">Step 1:</label>
+                    <input type="text" id="quiz-step-1" class="step-input" required>
+                    
+                    <label for="quiz-step-2">Step 2:</label>
+                    <input type="text" id="quiz-step-2" class="step-input" required>
+                    
+                    <label for="quiz-step-3">Step 3:</label>
+                    <input type="text" id="quiz-step-3" class="step-input" required>
+                    
+                    <button type="submit">Save Changes</button>
+                    <button type="button" class="cancel-content-btn">Cancel</button>
+                </form>
+            </section>
+            
+            <section class="content-form-section hidden" id="consultation-section-form">
+                <h2>Edit Consultation Section</h2>
+                <form id="edit-consultation-section">
+                    <label for="consultation-heading">Heading:</label>
+                    <input type="text" id="consultation-heading" required>
+                    
+                    <label for="consultation-subheading">Subheading:</label>
+                    <textarea id="consultation-subheading" required></textarea>
+
+                    <label for="consultation-button-text">Button Text:</label>
+                    <input type="text" id="consultation-button-text" required>
+
+                    <label for="consultation-button-link">Button Link:</label>
+                    <select id="consultation-button-link" class="link-dropdown" required>
+                        <option value="#">Home</option>
+                        <option value="/shop">Shop</option>
+                        <option value="/collections">Collections</option>
+                        <option value="/about">About</option>
+                        <option value="/contact">Contact</option>
+                        <option value="/quiz">Quiz</option>
+                        <option value="/consultation">Consultation</option>
+                    </select>
+                    
+                    <label for="consultation-image-upload">Background Image:</label>
+                    <input type="file" id="consultation-image-upload" accept="image/*">
+                    <img id="consultation-preview-image" src="" alt="Consultation Banner Preview" class="content-image-preview">
+
+                    <h3>Consultation Points</h3>
+                    <label for="consultation-point-1">Point 1:</label>
+                    <input type="text" id="consultation-point-1" class="step-input" required>
+                    
+                    <label for="consultation-point-2">Point 2:</label>
+                    <input type="text" id="consultation-point-2" class="step-input" required>
+                    
+                    <label for="consultation-point-3">Point 3:</label>
+                    <input type="text" id="consultation-point-3" class="step-input" required>
+                    
+                    <button type="submit">Save Changes</button>
+                    <button type="button" class="cancel-content-btn">Cancel</button>
+                </form>
+            </section>
+
+            <section class="content-form-section hidden" id="education-section-form">
+                <h2>Edit Education Section</h2>
+                <form id="edit-education-section">
+                    <label for="education-heading">Heading:</label>
+                    <input type="text" id="education-heading" required>
+                    <label for="education-subheading">Subheading:</label>
+                    <textarea id="education-subheading" required></textarea>
+                    
+                    <label for="education-image-upload">Background Image:</label>
+                    <input type="file" id="education-image-upload" accept="image/*">
+                    <img id="education-preview-image" src="" alt="Education Background Preview" class="content-image-preview">
+                    
+                    <h3>Card 1</h3>
+                    <label for="education-card1-title">Title:</label>
+                    <input type="text" id="education-card1-title" required>
+                    <label for="education-card1-desc">Description:</label>
+                    <textarea id="education-card1-desc" required></textarea>
+                    
+                    <h3>Card 2</h3>
+                    <label for="education-card2-title">Title:</label>
+                    <input type="text" id="education-card2-title" required>
+                    <label for="education-card2-desc">Description:</label>
+                    <textarea id="education-card2-desc" required></textarea>
+                    
+                    <h3>Card 3</h3>
+                    <label for="education-card3-title">Title:</label>
+                    <input type="text" id="education-card3-title" required>
+                    <label for="education-card3-desc">Description:</label>
+                    <textarea id="education-card3-desc" required></textarea>
+                    
+                    <button type="submit">Save Changes</button>
+                    <button type="button" class="cancel-content-btn">Cancel</button>
+                </form>
+            </section>
+
+            <section class="content-form-section hidden" id="footer-section-form">
+                <h2>Edit Footer Content</h2>
+                <form id="edit-footer-section">
+                    <label for="footer-about">About Us Text:</label>
+                    <textarea id="footer-about" required></textarea>
+
+                    <h3>Shop Links (comma-separated)</h3>
+                    <input type="text" id="footer-shop-links" placeholder="e.g., Women's, Men's, Unisex" required>
+
+                    <h3>Support Links (comma-separated)</h3>
+                    <input type="text" id="footer-support-links" placeholder="e.g., Customer Service, Shipping, FAQ" required>
+
+                    <label for="footer-newsletter">Newsletter Text:</label>
+                    <textarea id="footer-newsletter" required></textarea>
+
+                    <button type="submit">Save Changes</button>
+                    <button type="button" class="cancel-content-btn">Cancel</button>
+                </form>
+            </section>
+        </section>
+
+        <section class="admin-section" id="header-section">
+            <h2>Manage Header & Navigation</h2>
+            <section class="header-form">
+                <h3>Logo Link</h3>
+                <form id="edit-logo-form">
+                    <label for="logo-link">Logo Link URL:</label>
+                    <select id="logo-link" class="link-dropdown" required>
+                        <option value="#">Home</option>
+                        <option value="/shop">Shop</option>
+                        <option value="/collections">Collections</option>
+                    </select>
+                    <button type="submit">Save Logo Link</button>
+                </form>
+            </section>
+
+            <section class="nav-links-form">
+                <h3>Navigation Links</h3>
+                <div id="nav-links-container">
+                    </div>
+                <form id="add-nav-link-form">
+                    <input type="text" id="new-link-text" placeholder="Link Text" required>
+                    <select id="new-link-url" class="link-dropdown" required>
+                        <option value="#">Home</option>
+                        <option value="/shop">Shop</option>
+                        <option value="/collections">Collections</option>
+                        <option value="/about">About</option>
+                        <option value="/contact">Contact</option>
+                        <option value="/quiz">Quiz</option>
+                        <option value="/consultation">Consultation</option>
+                    </select>
+                    <button type="submit">Add New Link</button>
+                </form>
+            </section>
+        </section>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>
